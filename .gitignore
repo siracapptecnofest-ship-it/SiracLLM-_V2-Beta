@@ -221,3 +221,42 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- SiracLLM V2 Beta (Models, Secrets, Temp) ---
+# Large model weights & exports (store on Google Drive, never in Git)
+models/*
+!models/.gitkeep
+outputs/siracllm-v2-vlm-lora/*
+!outputs/siracllm-v2-vlm-lora/.gitkeep
+outputs/merged-v2/*
+!outputs/merged-v2/.gitkeep
+outputs/gguf/*
+!outputs/gguf/.gitkeep
+outputs/logs/*
+!outputs/logs/.gitkeep
+outputs/reports/*
+!outputs/reports/.gitkeep
+*.safetensors
+*.gguf
+*.bin
+*.ckpt
+*.onnx
+
+# External cloned repos & archives
+yolov5_repo/
+llama.cpp/
+*.zip
+*.tar.gz
+
+# Secrets & credentials
+*.env
+.env.*
+*.pem
+*.key
+secrets.*
+*credentials*.json
+*token*.json
+
+# OS temp files
+.DS_Store
+Thumbs.db

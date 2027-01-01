@@ -1,0 +1,44 @@
+# =============================================================================
+# SiracLLM V2 Beta — Requirements (GPU/Colab-safe & Modular)
+# =============================================================================
+# NOTE: Do NOT pin `torch==...+cpu` here! On Google Colab, keep the preinstalled
+# CUDA-enabled PyTorch & torchvision so T4 GPU acceleration works cleanly.
+# For local CPU-only setup, install PyTorch manually from https://pytorch.org.
+#
+# System dependency for Turkish/English OCR (documents_reader.py):
+#   Ubuntu/Colab: sudo apt-get install -y tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng
+# =============================================================================
+
+# --- Core VLM & LoRA Training ---
+transformers>=4.49.0
+peft>=0.14.0
+accelerate>=1.2.0
+datasets>=3.0.0
+safetensors>=0.4.5
+huggingface_hub>=0.27.0
+tokenizers>=0.21.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+
+# --- Optional MarianMT Translation Fallback (scripts/translate.py) ---
+sacremoses>=0.1.1
+
+# --- Document Reading & OCR (scripts/documents_reader.py) ---
+pymupdf>=1.24.0
+pytesseract>=0.3.13
+pillow>=10.0.0
+opencv-python-headless>=4.10.0
+numpy>=1.26.0
+
+# --- Independent YOLOv5n Detector (scripts/object_detector.py) ---
+pandas>=2.0.0
+PyYAML>=6.0.1
+tqdm>=4.66.0
+requests>=2.31.0
+matplotlib>=3.7.0
+scipy>=1.11.0
+
+# --- Optional GGUF / ONNX Export Utilities ---
+gguf>=0.10.0
+onnx>=1.16.0
+onnxruntime>=1.18.0

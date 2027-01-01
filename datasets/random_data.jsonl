@@ -1,0 +1,115 @@
+{"id": 1,"topic": "Astrophysics," "details": "A description of a distant galaxy cluster and its gravitational lensing effects."}
+{"id": 2,"topic": "Quantum Computing," "details": "The basics of qubits and entanglement in a superconducting circuit."}
+{"id": 3,"topic": "Medieval History," "details": "Details on the political structure of the Holy Roman Empire in the 14th century."}
+{"id": 4,"topic": "Molecular Biology," "details": "Information regarding the process of CRISPR gene editing in mammalian cells."}
+{"id": 5,"topic": "Financial Markets," "details": "Analysis of recent volatility in the cryptocurrency sector."}
+{"id": 6,"topic": "Renaissance Art," "details": "A critique of the composition and technique in a specific Italian Renaissance painting."}
+{"id": 7,"topic": "Neurology," "details": "The functions of the hippocampus in memory formation."}
+{"id": 8,"topic": "Deep Learning," "details": "Architecture comparison between BERT and GPT models for natural language processing."}
+{"id": 9,"topic": "Oceanography," "details": "Data regarding deep-sea hydrothermal vent ecosystems."}
+{"id": 10,"topic": "Classical Music Theory," "details": "An explanation of counterpoint techniques in Bach's fugues."}
+{"id": 11,"topic": "Archaeology," "details": "Findings related to the Indus Valley Civilization urban planning."}
+{"id": 12,"topic": "Aerodynamics," "details": "The principles governing lift generation on an airfoil shape."}
+{"id": 13,"topic": "Sociology," "details": "Studies on social stratification in modern urban societies."}
+{"id": 14,"topic": "Nanotechnology," "details": "Applications of quantum dots in advanced medical imaging."}
+{"id": 15,"topic": "Linguistics," "details": "The evolution of pronoun usage in ancient Sumerian texts."}
+{"id": 16,"topic": "Biotechnology," "details": "Methods for large-scale protein synthesis using recombinant DNA technology."}
+{"id": 17,"topic": "Cosmology," "details": "Current models regarding the accelerating expansion of the universe (Dark Energy)." }
+{"id": 18,"topic": "Game Theory," "details": "Nash Equilibrium concepts applied to zero-sum games."}
+{"id": 19,"topic": "Electrical Engineering," "details": "Analysis of transient response in high-speed digital circuit design."}
+{"id": 20,"topic": "Psychology," "details": "Cognitive biases influencing decision-making under uncertainty."}
+{"id": 21,"topic": "Material Science," "details": "The synthesis and properties of novel biodegradable polymers."}
+{"id": 22,"topic": "Chemistry," "details": "Stoichiometry calculations for complex organic reactions."}
+{"id": 23,"topic": "Climate Science," "details": "Modeling the impact of methane release on global temperatures."}
+{"id": 24,"topic": "Philosophy," "details": "Existentialist views on freedom and responsibility in the modern age."}
+{"id": 25,"topic": "Blockchain," "details": "Decentralized ledger technology implementation in supply chain logistics."}
+{"id": 26,"topic": "Botany," "details": "Photosynthetic pathways in rare deep-water organisms."}
+{"id": 27,"topic": "Data Science," "details": "Feature engineering techniques for unstructured text data."}
+{"id": 28,"topic": "Space Exploration," "details": "Mission planning for a Mars surface colonization effort."}
+{"id": 29,"topic": "Mechanical Engineering," "details": "Stress analysis on turbine blades under extreme thermal loading."}
+{"id": 30,"topic": "Art History," "details": "The symbolism embedded in the Baroque period's use of chiaroscuro."}
+{"id": 1, "topic": "Quantum Mechanics," "details": "Description of wave-particle duality and the measurement problem in quantum physics."}
+{"id": 2, "topic": "Macroeconomics," "details": "Analysis of the Phillips Curve relationship between inflation and unemployment rates."}
+{"id": 3, "topic": "Renaissance Literature," "details": "Themes of humanism and the fall of God in Machiavelli's works."}
+{"id": 4, "topic": "Immunology," "details": "Mechanisms of T-cell activation and antibody production in response to novel pathogens."}
+{"id": 5, "topic": "Financial Engineering," "details": "Monte Carlo simulations for pricing complex derivatives like options."}
+{"id": 6, "topic": "Structural Biology," "details": "Detailed description of protein folding using AlphaFold predictions for novel enzymes."}
+{"id": 7, "topic": "Astrophysics," "details": "Observations of gravitational waves from merging neutron stars."}
+{"id": 8, "topic": "Deep Learning," "details": "Training stability techniques for large language models using mixed precision training."}
+{"id": 9, "topic": "Geology," "details": "Tectonic plate movements and the formation of the Himalayan mountain range."}
+{"id": 10, "topic": "Classical Music," "details": "Harmonic analysis of fugal structures in Handel's cantatas."}
+{"id": 11, "topic": "Archaeology," "details": "Radiocarbon dating techniques applied to ancient textile fragments."}
+{"id": 12, "topic": "Aerospace Engineering," "details": "Vortex shedding phenomena and their effect on supersonic airfoils."}
+{"id": 13, "topic": "Social Psychology," "details": "The Bystander Effect and its application in emergency response training."}
+{"id": 14, "topic": "Nanomaterials," "details": "Surface chemistry modifications to enhance the biocompatibility of nanoparticles."}
+{"id": 15, "topic": "Semiconductor Physics," "details": "Device physics of FinFET transistors and their scaling limitations."}
+{"id": 16, "topic": "Biochemistry," "details": "Enzymatic catalysis mechanisms in glycolysis pathway optimization."}
+{"id": 17, "topic": "Climate Modeling," "details": "Parameterization of cloud microphysics within General Circulation Models (GCMs)." }
+{"id": 18, "topic": "Game Theory," "details": "Applying payoff matrices to decentralized autonomous organizations (DAOs)." }
+{"id": 19, "topic": "Electrical Engineering," "details": "Design principles for fault-tolerant superconducting power grids."}
+{"id": 20, "topic": "Cognitive Science," "details": "The role of episodic memory retrieval in autobiographical self-concept."}
+{"id": 21, "topic": "Polymer Chemistry," "details": "Synthesis of poly( {[Alkyl]siloxane}) systems for advanced coatings."}
+{"id": 222, "topic": "Epidemiology," "details": "Modeling the SIR model for a novel, highly transmissible viral strain."}
+{"id": 233, "topic": "Philosophy,"details": "Critique of Stoic ethics versus Virtue Signaling in contemporary discourse"}
+{"id": 4, "topic": "Machine Learning," "details": "Bias detection and mitigation strategies for fairness in high-dimensional feature spaces"}
+{"id": 5, "topic": "Oceanography,"details": "Deep-sea current dynamics and their impact on global nutrient cycling"}
+{"id": 6, "topic": "Materials Science," "details": "Reinforcement mechanisms in amorphous alloys under extreme tensile strain"}
+{"id": 7, "topic": "Astrophysics," "details": "X-ray spectroscopy of binary neutron star systems"}
+{"id": 8, "topic": "NLU,"details": "Attention mechanisms in Transformer architectures for long-context"}
+{"id": 9, "topic": "Chemistry,"details": "Catalysis of C-H bond activation using transition metal complexes"}
+{"id": 10, "topic": "Music,"details":
+"id": 111, "topic": "Archaeology,"details": "Social stratification indicators from material culture"}
+{"id": 1, "topic":"History", "details":"The socio-political structures of the Roman Republic during the final years."}
+{"id":2, "topic":"History", "details":"The impact of the Mongol Empire's administrative system on Eurasian trade routes in the 13rd Century}
+{"id":3, "topic": "History", "details":"The philosophical shift from Hellenism to Neoplatonism in Late Antiquity"}
+{"id":4, "topic": "History", "details":"Analysis of the economic causes behind the Spanish Civil War of 193-9"}
+{"id":5, "topic": "History", "details": "The diplomatic strategies employed by the British in its management of the Middle Eastern Territories"}
+{"id":6,topic": "History", "details":"The internal political maneuvering within the Byzantine court during the 6th Century}
+{"id":7, "topic": "History", "details":"The technological advancements in siege weaponry and fortification during the period of the Medieval era"}
+{"id":8,topic": "History", "details":"The historiographical debates surrounding the Industrial Revolution in early stages"}
+id":9, "topic": "History", "details":"The social dynamics of labor and class relations in the agrarian societies of the Enlightenment era"}
+id":10, "topic": "History", "details":"A critical examination of the propaganda techniques used during the French Revolutionary period"}
+id":111, "topic": "History", "details":"The evolution of military tactics between the Iberian Peninsula and the Italian conflicts"}
+id":12, "topic": "History", "details":"The logistical challenges of supplying the armies during the Napoleonic Wars"}
+id":13, "topic": "History", "details": "The rise and fall of the Ottoman Empire's territorial control in the Balkans"}
+id":14, "topic": "History", "details":"The impact of early scientific discoveries on societal belief systems during the Pre-Scientific era"}
+id":15, "topic": "History", "details": "A deep dive into the governance of the Ming Dynasty's internal bureaucracy"}
+id":16, "topic": "History", "details":"The social customs and rituals of the Han Dynasty in response to northern incursions"}
+id":7, "topic": "History", "details": "The development of early bureaucratic record-keeping systems in ancient Mesopotamia"}
+id":8, "topic": "History", "details": "Reassessment of the cultural divergence between Eastern and Western spheres during the Renaissance"}
+id":9, "topic": "History", "details":"The diplomatic correspondence surrounding the Treaty of Westphalia and its immediate consequences"}
+id":10, "topic": "History", "details": "The legal frameworks establishing property rights during the early feudal period"}
+id":111, "topic": "History", "details": "The narrative of the Great Dying and its geological consequences for subsequent evolution"}
+id":12, "topic": "History", "details": "Analysis of the resilience in the face of the Victorian industrial era's social stratification"}
+id":13, "topic": "History", "details": "The philosophical underpinnings of the Scientific Revolution and its social impact"}
+id":14, "topic": "History", "details":"The development of early printing technologies and its role in disseminating religious thought"}
+id":15, "topic": "History", "details":"Internal conflicts within the Indian states during the Gupta Period"}
+id":6, "topic": "History", "details":"The management of agricultural surplus and its effect on artisan class dynamics"}
+id":7, "topic": "History", "details": "Analysis of urban planning and sanitation challenges in the ancient city-states"}
+id":8, "topic": "History", "details": "Cultural diffusion patterns of ideas in the medieval world: from Christianity to Islam"}
+id":10, "topic": "History", "details": "A specific case study on the political instability of the Iberian peninsula 15th century"}
+id":111, "topic": "History", "details":"The management of resource scarcity and conflict during the ancient Egyptian period"}
+id":112, "topic": "History", "details":"The intellectual climate and intellectual freedom in the early modern period"}
+id":12, "topic": "History", "details":"The military strategy and troop formations against nomadic cavalry threats"}
+id":13, "topic": "History", "details": "The theological justifications for expansionist policies in 17th century diplomacy"}
+id":4, "topic": "History", "details":"The economic transition from agrarian to mercantile economies in the Mediterranean"}
+id":5, "topic": "History", "details": "The diplomatic intricacies of the balance of power between England France and the Netherlands"}
+id":6, "topic": "History", "details":"The breakdown of social cohesion following significant dynastic collapse in"}
+id":7, "topic": "History", "details": "The challenges of early state formation and the emergence of central authority in"}
+id":8, "topic": "History", "details": "A critical look at the construction of the modern nation-state ideology"}
+id":9, "topic": "History", "details":"The political philosophy of the French Revolution 1780"
+{"id": 1,"topic":"Psychology","details":"Cognitive biases influencing risk assessment in high-stakes financial decisions"}
+{"id":2,"topic":"Psychology","details":"The role of implicit bias in personality assessment methodologies and its validity"}
+{"id":3,topic":"Psychology","details":"Memory encoding strategies and the effects of prefrontal cortex activation on recall tasks"}
+{"id":4,topic":"Psychology","details":"An analysis of anxiety models as applied to generalized anxiety disorder in modern society"}
+{"id":5,topic":"Psychology","details":"The influence of social comparison theory on self-esteem development in adolescents"}
+{"id":6,"topic": "Psychology","details":"Attachment theory patterns and their persistence across adult relationship formation"}
+{"id":7,topic":"Psychology","details":"The functional aspects of emotion regulation strategies in the context of workplace stress"}
+{"id":8,topic":"Psychology","details":"Cognitive dissonance theory applications in persuasive communication and advertising"}
+{"id":9,"topic":"Psychology","details":"The interplay between perception and memory in visual processing for the healthy"}
+{"id":10,"topic": "Psychology","details":"Defense mechanisms and their functional costs under psychological duress"}
+id":111, "topic":"Psychology","details":"The neurobiological basis of persistent executive function deficits in certain disorders"}
+id":112,"topic":"Psychology","details":"Motivational theories, such as Self-Determination Theory applied to lifelong goals"}
+id":13, "topic":"Psychology","details":"The role of humor mechanism in coping with perceived stressors"}
+id":4, "topic":"Psychology","details":"Psychopathology and the spectral interpretation of modern mental disorders"}
+id":5, "topic":"Psychology","details":"Social identity theory and in-group dynamics during periods of social upheaval"}

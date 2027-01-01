@@ -1,0 +1,15 @@
+# Minimal Colab T4 training & conversion dependencies (preserves Colab CUDA PyTorch)
+transformers>=4.49.0
+peft>=0.14.0
+accelerate>=1.2.0
+datasets>=3.0.0
+safetensors>=0.4.5
+huggingface_hub>=0.27.0
+sentencepiece>=0.2.0
+sacremoses>=0.1.1
+pymupdf>=1.24.0
+pytesseract>=0.3.13
+opencv-python-headless>=4.10.0
+pandas>=2.0.0
+PyYAML>=6.0.1
+gguf>=0.10.0

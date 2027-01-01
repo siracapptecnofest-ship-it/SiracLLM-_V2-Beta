@@ -1,0 +1,133 @@
+{
+  "version": "2.0.0-beta",
+  "last_updated": "2027-01-01",
+
+  "model": {
+    "name": "SiracLLM V2 Beta",
+    "short_name": "SiracLLM",
+    "full_name": "SiracLLM-V2-Beta-Q4_K_M.gguf",
+    "mmproj_name": "mmproj-SiracLLM-V2-Beta-f16.gguf",
+    "version": "V2 Beta",
+    "type": "multimodal-vision-language-model",
+    "status": "beta",
+    "description": "An experimental multimodal AI assistant developed as an independent project. Built on HuggingFaceTB/SmolVLM-500M-Instruct (~500M parameters, Idefics3 architecture) via language-tower LoRA fine-tuning, distributed in GGUF Q4_K_M format with a matching F16 mmproj projector. Object detection (YOLOv5n) and OCR/document reading (Tesseract/PyMuPDF) operate as separate modular tools.",
+    "primary_languages": ["tr", "en"],
+    "supported_interface_languages": ["tr", "en"],
+    "optional_translation_fallback": {
+      "enabled_by_default": false,
+      "engine": "Helsinki-NLP MarianMT (opus-mt-tr-en, opus-mt-tc-big-en-tr)"
+    },
+    "parameter_count": "~500M",
+    "base_model": {
+      "id": "HuggingFaceTB/SmolVLM-500M-Instruct",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct",
+      "architecture": "Idefics3 (SigLIP vision encoder + modality connector + SmolLM2-based decoder)",
+      "provider": "HuggingFaceTB",
+      "source": "HuggingFace Hub",
+      "adaptation": "LoRA fine-tuning (text decoder layers; vision encoder & projector frozen when text-only data is used)"
+    },
+    "fine_tuning": {
+      "method": "LoRA",
+      "rank": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "max_epochs": 8,
+      "early_stopping_patience": 2,
+      "train_val_split": "90/10 (grouped by normalized instruction, seed=42)",
+      "target_scope": "language_decoder_only_verified_at_runtime",
+      "adapter_path": "outputs/siracllm-v2-vlm-lora/",
+      "merged_path": "outputs/merged-v2/",
+      "training_data": "datasets/combined_v2_clean.jsonl",
+      "original_preserved_data": "datasets/combined.jsonl",
+      "visual_fine_tuning_completed": false,
+      "note": "No genuine image-text instruction pairs were supplied. Pretrained vision encoder and projector are preserved frozen."
+    },
+    "distribution": {
+      "format": "GGUF",
+      "main_filename": "SiracLLM-V2-Beta-Q4_K_M.gguf",
+      "mmproj_filename": "mmproj-SiracLLM-V2-Beta-f16.gguf",
+      "output_dir": "outputs/gguf/",
+      "runtime": "llama.cpp (libmtmd / llama-mtmd-cli / PocketPal)",
+      "quantization": "Q4_K_M (main model), F16 (mmproj projector)",
+      "note": "YOLOv5n weights are NOT embedded in the GGUF. Export must be verified on Colab with llama.cpp."
+    },
+    "modular_components": {
+      "object_detection": {
+        "model": "YOLOv5n (pretrained 80-class COCO)",
+        "weights_path": "vision/yolov5n.pt",
+        "custom_training_status": "skipped_no_labeled_dataset_or_yaml",
+        "independent_from_gguf": true
+      },
+      "ocr_and_documents": {
+        "script": "scripts/documents_reader.py",
+        "engine": "PyMuPDF (PDF) + Tesseract OCR (tur+eng) + OpenCV preprocessing",
+        "native_model_ocr_claim": false
+      },
+      "translation_fallback": {
+        "script": "scripts/translate.py",
+        "engine": "MarianMT (optional fallback only)"
+      }
+    },
+    "capabilities": [
+      "turkish-and-english-conversation",
+      "identity-consistency",
+      "islamic-expressions-and-knowledge",
+      "general-image-understanding-pretrained-vlm",
+      "visual-question-answering-pretrained-vlm",
+      "document-reading-pdf-txt-external",
+      "ocr-turkish-english-tesseract-external",
+      "object-detection-yolov5n-coco-external",
+      "optional-translation-tr-en-marianmt-external"
+    ],
+    "limitations": [
+      "no-internet-access",
+      "no-realtime-knowledge",
+      "small-parameter-count-500m",
+      "may-hallucinate",
+      "no-custom-visual-lora-training-performed",
+      "no-custom-yolo-training-performed",
+      "ocr-uses-external-tesseract-tool"
+    ]
+  },
+
+  "creator": {
+    "name": "Muhammed Siraç",
+    "country": "Syria",
+    "role": "developer and creator"
+  },
+
+  "identity": {
+    "official_name": "SiracLLM V2 Beta",
+    "creator_reference": "Muhammed Siraç",
+    "project_origin": "Syria",
+    "configured_values": "Islam",
+    "disclaimer": "As an AI system, SiracLLM V2 Beta does not possess personal faith, consciousness, or religious experiences. The 'configured_values' field indicates the values the model is designed to respect and discuss carefully."
+  },
+
+  "project": {
+    "name": "SiracLLM V2 Beta",
+    "type": "independent-research-project",
+    "started_year": 2025,
+    "license": "TBD",
+    "attribution": "SiracLLM V2 Beta is built on HuggingFaceTB/SmolVLM-500M-Instruct. Credit for the base model belongs to HuggingFaceTB. Independent adaptation does not mean the base model was created by the SiracLLM developer."
+  },
+
+  "consistency_rules": {
+    "name_should_never_change": true,
+    "never_use_old_base_model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "must_not_claim_other_ai_identities": [
+      "ChatGPT",
+      "Claude",
+      "Gemini",
+      "Copilot",
+      "Grok"
+    ],
+    "must_not_invent_creator_details": [
+      "address",
+      "education",
+      "family",
+      "contact",
+      "income"
+    ]
+  }
+}
