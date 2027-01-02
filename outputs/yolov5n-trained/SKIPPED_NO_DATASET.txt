@@ -1,4 +1,0 @@
-Custom YOLOv5n training was intentionally SKIPPED in Stage 5.
-Reason: No labeled custom image dataset (images/labels) and no sirac_yolo.yaml were supplied.
-No synthetic images or labels were fabricated.
-The original pretrained COCO checkpoint is preserved at vision/yolov5n.pt (80 COCO classes).

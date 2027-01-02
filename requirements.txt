@@ -30,7 +30,7 @@ pillow>=10.0.0
 opencv-python-headless>=4.10.0
 numpy>=1.26.0
 
-# --- Independent YOLOv5n Detector (scripts/object_detector.py) ---
+# --- General Utilities & Export Helpers ---
 pandas>=2.0.0
 PyYAML>=6.0.1
 tqdm>=4.66.0

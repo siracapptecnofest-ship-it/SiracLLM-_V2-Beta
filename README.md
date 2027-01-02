@@ -20,7 +20,6 @@
 | **Chat Interface (Native TR/EN + VQA)** | `scripts/chat.py` | Ready (optional `--use-translator` MarianMT fallback preserved) |
 | **MarianMT Translation Fallback** | `scripts/translate.py` | Preserved verbatim (optional) |
 | **OCR & Document Reader** | `scripts/documents_reader.py` | Preserved verbatim (`PyMuPDF` + external `Tesseract` `tur+eng`) |
-| **Independent Object Detector** | `scripts/object_detector.py`, `vision/yolov5n.pt` | Fixed path (`yolov5n.pt`, 80-class COCO pretrained); **custom YOLO training skipped** (no labeled dataset / `sirac_yolo.yaml`) |
 | **Dataset Tools** | `scripts/prepare_dataset.py`, `scripts/validate_dataset.py` | Ready (never alters original `combined.jsonl`) |
 | **Evaluation Suite** | `scripts/run_tests.py` | Ready (writes honest results to `outputs/reports/evaluation_report.json`) |
 
@@ -44,7 +43,6 @@ Full line-by-line audit: `metadata/dataset_cleaning_report.json`.
 
 > **Honest Limitations:**
 > - **Visual fine-tuning:** No genuine image-text instruction pairs exist in the supplied data; LoRA trains **only the language decoder** while the pretrained SmolVLM vision encoder and projector stay **frozen**.
-> - **Custom YOLOv5n training:** Skipped because no labeled images or `sirac_yolo.yaml` were provided. `vision/yolov5n.pt` remains an independent 80-class COCO detector.
 > - **OCR:** Performed externally by Tesseract (`tur+eng`) + PyMuPDF via `scripts/documents_reader.py`, not claimed as native model OCR.
 > - **GGUF / Training Status:** Training, merge, GGUF export, and `mmproj` export have **not** yet been executed (awaiting user approval and Colab T4 GPU execution).
 
@@ -57,7 +55,7 @@ Full line-by-line audit: `metadata/dataset_cleaning_report.json`.
 2. Open `SiracLLM_V2_Beta_Training.ipynb` in Google Colab.
 3. Select **Runtime → Change runtime type → T4 GPU**.
 4. Run Cells 1–5 (Environment Check, Drive Mount, Stage 1–2 Verification, Stage 3–4 Download & Architecture Smoke Test).
-5. Review the architecture inspection output, then set `APPROVE_TRAINING = True` to run Stage 6 (LoRA fine-tuning, resumable from Drive checkpoints), Stage 7–8 (Merge & Tensor Preservation Check), Stage 9–11 (llama.cpp build, F16 + Q4_K_M GGUF + F16 `mmproj` export), Stage 12 (YOLOv5n COCO + OCR integration check), and Stage 13 (Real evaluation & deliverables manifest).
+5. Review the architecture inspection output, then set `APPROVE_TRAINING = True` to run Stage 6 (LoRA fine-tuning, resumable from Drive checkpoints), Stage 7–8 (Merge & Tensor Preservation Check), Stage 9–11 (llama.cpp build, F16 + Q4_K_M GGUF + F16 `mmproj` export), Stage 12 (OCR integration check), and Stage 13 (Real evaluation & deliverables manifest).
 
 ---
 

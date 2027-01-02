@@ -1,7 +1,6 @@
 {
   "version": "2.0.0-beta",
   "last_updated": "2027-01-01",
-
   "model": {
     "name": "SiracLLM V2 Beta",
     "short_name": "SiracLLM",
@@ -10,9 +9,15 @@
     "version": "V2 Beta",
     "type": "multimodal-vision-language-model",
     "status": "beta",
-    "description": "An experimental multimodal AI assistant developed as an independent project. Built on HuggingFaceTB/SmolVLM-500M-Instruct (~500M parameters, Idefics3 architecture) via language-tower LoRA fine-tuning, distributed in GGUF Q4_K_M format with a matching F16 mmproj projector. Object detection (YOLOv5n) and OCR/document reading (Tesseract/PyMuPDF) operate as separate modular tools.",
-    "primary_languages": ["tr", "en"],
-    "supported_interface_languages": ["tr", "en"],
+    "description": "An experimental multimodal AI assistant developed as an independent project. Built on HuggingFaceTB/SmolVLM-500M-Instruct (~500M parameters, Idefics3 architecture) via language-tower LoRA fine-tuning, distributed in GGUF Q4_K_M format with a matching F16 mmproj projector. OCR and document reading (Tesseract/PyMuPDF) operate as separate modular tools.",
+    "primary_languages": [
+      "tr",
+      "en"
+    ],
+    "supported_interface_languages": [
+      "tr",
+      "en"
+    ],
     "optional_translation_fallback": {
       "enabled_by_default": false,
       "engine": "Helsinki-NLP MarianMT (opus-mt-tr-en, opus-mt-tc-big-en-tr)"
@@ -49,15 +54,9 @@
       "output_dir": "outputs/gguf/",
       "runtime": "llama.cpp (libmtmd / llama-mtmd-cli / PocketPal)",
       "quantization": "Q4_K_M (main model), F16 (mmproj projector)",
-      "note": "YOLOv5n weights are NOT embedded in the GGUF. Export must be verified on Colab with llama.cpp."
+      "note": "Two-file multimodal GGUF bundle. Export must be verified on Colab with llama.cpp."
     },
     "modular_components": {
-      "object_detection": {
-        "model": "YOLOv5n (pretrained 80-class COCO)",
-        "weights_path": "vision/yolov5n.pt",
-        "custom_training_status": "skipped_no_labeled_dataset_or_yaml",
-        "independent_from_gguf": true
-      },
       "ocr_and_documents": {
         "script": "scripts/documents_reader.py",
         "engine": "PyMuPDF (PDF) + Tesseract OCR (tur+eng) + OpenCV preprocessing",
@@ -76,7 +75,6 @@
       "visual-question-answering-pretrained-vlm",
       "document-reading-pdf-txt-external",
       "ocr-turkish-english-tesseract-external",
-      "object-detection-yolov5n-coco-external",
       "optional-translation-tr-en-marianmt-external"
     ],
     "limitations": [
@@ -85,17 +83,14 @@
       "small-parameter-count-500m",
       "may-hallucinate",
       "no-custom-visual-lora-training-performed",
-      "no-custom-yolo-training-performed",
       "ocr-uses-external-tesseract-tool"
     ]
   },
-
   "creator": {
     "name": "Muhammed Siraç",
     "country": "Syria",
     "role": "developer and creator"
   },
-
   "identity": {
     "official_name": "SiracLLM V2 Beta",
     "creator_reference": "Muhammed Siraç",
@@ -103,7 +98,6 @@
     "configured_values": "Islam",
     "disclaimer": "As an AI system, SiracLLM V2 Beta does not possess personal faith, consciousness, or religious experiences. The 'configured_values' field indicates the values the model is designed to respect and discuss carefully."
   },
-
   "project": {
     "name": "SiracLLM V2 Beta",
     "type": "independent-research-project",
@@ -111,7 +105,6 @@
     "license": "TBD",
     "attribution": "SiracLLM V2 Beta is built on HuggingFaceTB/SmolVLM-500M-Instruct. Credit for the base model belongs to HuggingFaceTB. Independent adaptation does not mean the base model was created by the SiracLLM developer."
   },
-
   "consistency_rules": {
     "name_should_never_change": true,
     "never_use_old_base_model": "HuggingFaceTB/SmolLM2-360M-Instruct",

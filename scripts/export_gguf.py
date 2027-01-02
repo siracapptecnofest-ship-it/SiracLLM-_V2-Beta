@@ -141,7 +141,7 @@ def export_all(merged_dir: Path, out_dir: Path, llama_dir: Path, check_only: boo
             "q4_k_m_main": {"path": str(q4_path), "bytes": q4_path.stat().st_size, "mb": round(q4_path.stat().st_size / 1048576, 2), "sha256": _sha256(q4_path)},
             "mmproj_f16": {"path": str(mmproj_path), "bytes": mmproj_path.stat().st_size, "mb": round(mmproj_path.stat().st_size / 1048576, 2), "sha256": _sha256(mmproj_path)},
         },
-        "note": "YOLOv5n weights are independent and NOT embedded inside the GGUF files.",
+        "note": "Two-file multimodal GGUF bundle (main decoder + matching F16 mmproj).",
     }
     (out_dir / "export_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     logger.info("GGUF + mmproj export COMPLETE:\n%s", json.dumps(manifest["artifacts"], indent=2))

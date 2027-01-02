@@ -243,7 +243,6 @@ outputs/reports/*
 *.onnx
 
 # External cloned repos & archives
-yolov5_repo/
 llama.cpp/
 *.zip
 *.tar.gz

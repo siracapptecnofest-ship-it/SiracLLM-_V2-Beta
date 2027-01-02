@@ -44,7 +44,6 @@ def run_suite(
     model_path: str | None = None,
     test_image: str | None = None,
     skip_llm: bool = False,
-    skip_yolo: bool = False,
     skip_ocr: bool = False,
     out_path: Path | None = None,
 ) -> dict:
@@ -53,7 +52,6 @@ def run_suite(
         "identity_tests": [],
         "language_tests": [],
         "vision_tests": [],
-        "yolo_tests": [],
         "ocr_tests": [],
     }
 
@@ -85,22 +83,6 @@ def run_suite(
         except Exception as exc:
             results["llm_error"] = str(exc)
 
-    if not skip_yolo:
-        try:
-            from object_detector import ObjectDetector
-            det = ObjectDetector()
-            if det.is_ready:
-                results["yolo_tests"].append({
-                    "image": str(sample_img),
-                    "synthetic_image": using_synthetic,
-                    "summary": det.detect(sample_img),
-                    "structured": det.detect_structured(sample_img),
-                })
-            else:
-                results["yolo_tests"].append({"status": "unavailable", "error": det.load_error})
-        except Exception as exc:
-            results["yolo_tests"].append({"status": "error", "error": str(exc)})
-
     if not skip_ocr:
         try:
             from documents_reader import DocumentReader
@@ -126,14 +108,12 @@ def main() -> None:
     p.add_argument("--model-path", default=None)
     p.add_argument("--test-image", default=None)
     p.add_argument("--skip-llm", action="store_true")
-    p.add_argument("--skip-yolo", action="store_true")
     p.add_argument("--skip-ocr", action="store_true")
     args = p.parse_args()
     run_suite(
         model_path=args.model_path,
         test_image=args.test_image,
         skip_llm=args.skip_llm,
-        skip_yolo=args.skip_yolo,
         skip_ocr=args.skip_ocr,
     )
 

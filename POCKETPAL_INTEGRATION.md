@@ -9,7 +9,6 @@ SiracLLM V2 Beta is distributed as a **two-file multimodal GGUF bundle** produce
 
 > **Important:**
 > - Always keep **both files together** as a matched pair from the same build. Do not pair `SiracLLM-V2-Beta-Q4_K_M.gguf` with an unrelated `mmproj` file.
-> - **YOLOv5n (`vision/yolov5n.pt`)** is a separate independent detector and is **NOT** embedded inside the GGUF.
 > - **OCR (`documents_reader.py`)** uses external Tesseract OCR (`tur+eng`) and PyMuPDF; it is **NOT** bundled inside the GGUF.
 > - **Status check:** GGUF and `mmproj` files are only finalized **after** you run Stages 9–11 in `SiracLLM_V2_Beta_Training.ipynb` on Google Colab and verify `outputs/gguf/export_manifest.json`.
 

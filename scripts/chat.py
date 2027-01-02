@@ -5,7 +5,6 @@ Optional fallback: MarianMT TR↔EN translation pipeline (preserved from transla
 
 CLI commands:
   /image <path>   Ask a question about an image using SmolVLM directly
-  /detect <path>  Run independent YOLOv5n COCO object detection
   /read <path>    Read PDF / TXT / Image via external DocumentReader + Tesseract OCR
   /clear          Clear chat history
   /history        Show recent turns
@@ -23,11 +22,9 @@ from typing import Any
 try:
     from .model import SiracLLM
     from .documents_reader import DocumentReader, is_error
-    from .object_detector import get_default_detector
 except ImportError:
     from model import SiracLLM
     from documents_reader import DocumentReader, is_error
-    from object_detector import get_default_detector
 
 logger = logging.getLogger(__name__)
 
@@ -121,10 +118,6 @@ class SiracChat:
         out = self.llm.generate_with_image(image_path, q_in, max_new_tokens=self.max_new_tokens)
         return self._from_model_output(out)
 
-    def detect_objects(self, image_path: str | Path) -> str:
-        """Independent YOLOv5n COCO object detection."""
-        return get_default_detector().detect(image_path)
-
     def ask_document(self, content: str, question: str, add_to_history: bool = False) -> str:
         q_in = self._to_model_input(question)
         prompt = (
@@ -150,7 +143,6 @@ class SiracChat:
 HELP_TEXT = """\
 Komutlar / Commands:
   /image <yol>    Görsel hakkında soru sor (native SmolVLM VQA)
-  /detect <yol>   YOLOv5n (COCO) ile nesne tespiti yap
   /read <yol>     Belge oku (PDF, TXT, görsel OCR) + soru sor
   /clear          Sohbet geçmişini temizle
   /history        Geçmişi göster
@@ -185,14 +177,6 @@ def _handle_image(chat: SiracChat, arg: str) -> None:
     print(f"\nSiracLLM: {chat.ask_image(path, question)}")
 
 
-def _handle_detect(chat: SiracChat, arg: str) -> None:
-    path = arg.strip().strip('"').strip("'")
-    if not path:
-        print("[SiracLLM] Kullanım: /detect <görsel yolu>")
-        return
-    print(f"\n[YOLOv5n COCO]: {chat.detect_objects(path)}")
-
-
 def run_cli(use_translator: bool = False) -> None:
     assistant = SiracChat(use_translator=use_translator, verbose=True)
     while True:
@@ -222,9 +206,6 @@ def run_cli(use_translator: bool = False) -> None:
             continue
         if low.startswith("/image "):
             _handle_image(assistant, user_text[7:])
-            continue
-        if low.startswith("/detect "):
-            _handle_detect(assistant, user_text[8:])
             continue
         try:
             print(f"\nSiracLLM: {assistant.chat(user_text)}")

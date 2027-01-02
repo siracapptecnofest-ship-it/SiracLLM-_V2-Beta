@@ -1,7 +1,7 @@
 """
 documents_reader.py — SiraçLLM v2
 PDF, görsel ve metin dosyalarından içerik çıkarma.
-OCR (Tesseract) + nesne tespiti (ObjectDetector'a devredilir).
+OCR (Tesseract tur+eng).
 
 Tüm public fonksiyonlar str döndürür. Hatalar ERROR_PREFIX ile başlar,
 is_error() ile ayırt edilebilir. Hata mesajları tutarlılık için İngilizcedir.
@@ -12,14 +12,11 @@ from __future__ import annotations
 import functools
 import logging
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable
+from typing import Callable
 
 import fitz  # PyMuPDF
 import pytesseract
 from PIL import Image, ImageOps
-
-if TYPE_CHECKING:
-    from .object_detector import ObjectDetector
 
 logger = logging.getLogger(__name__)
 
@@ -77,7 +74,7 @@ def _truncate(text: str, max_chars: int) -> str:
 
 
 class DocumentReader:
-    """Stateless belge okuyucu. Nesne tespiti ObjectDetector'a devredilir."""
+    """Stateless belge okuyucu (PDF, TXT, görsel OCR)."""
 
     SUPPORTED_IMAGES = frozenset({".png", ".jpg", ".jpeg", ".webp", ".bmp"})
 
@@ -141,19 +138,6 @@ class DocumentReader:
         )
         image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         return DocumentReader._ocr(image, aggressive, sparse)
-
-    @staticmethod
-    def _detect(path: Path, detector: "ObjectDetector | None") -> str:
-        """Nesne tespiti. Hatası OCR sonucunu asla etkilemez.
-        ObjectDetector.detect() zaten str döndürür."""
-        try:
-            if detector is None:
-                from .object_detector import get_default_detector
-                detector = get_default_detector()
-            return detector.detect(str(path))
-        except Exception as e:
-            logger.exception("detection failed: %s", path)
-            return f"Detection error: {e}"
 
     # ------------------------------------------------------------------
     # Metin
@@ -255,29 +239,6 @@ class DocumentReader:
             text = DocumentReader._ocr(image, aggressive, sparse)
         return _truncate(text, max_chars)
 
-    @staticmethod
-    @_safe
-    def read_image_with_detection(
-        file_path: str | Path,
-        detector: "ObjectDetector | None" = None,
-        aggressive: bool = False,
-        sparse: bool = False,
-        max_chars: int = DEFAULT_MAX_CHARS,
-    ) -> str:
-        """
-        Görselden nesne tespiti + OCR metni çıkar.
-
-        detector: özel ObjectDetector (yoksa varsayılan singleton).
-        Tespit başarısız olursa OCR metni yine döner; hata [OBJECTS]
-        satırında görünür.
-        """
-        path = DocumentReader._resolve(file_path)
-        with Image.open(path) as image:
-            ocr_text = DocumentReader._ocr(image, aggressive, sparse)
-
-        detection = DocumentReader._detect(path, detector)
-        return f"[OBJECTS] {detection}\n\n[TEXT]\n{_truncate(ocr_text, max_chars)}"
-
     # ------------------------------------------------------------------
     # Otomatik yönlendirme
     # ------------------------------------------------------------------
@@ -306,11 +267,9 @@ class DocumentReader:
 read_txt = DocumentReader.read_txt
 read_pdf = DocumentReader.read_pdf
 read_image = DocumentReader.read_image
-read_image_with_detection = DocumentReader.read_image_with_detection
 read_document = DocumentReader.read_document
 
 __all__ = [
     "DocumentReader", "DocumentError", "is_error", "ERROR_PREFIX",
-    "read_txt", "read_pdf", "read_image",
-    "read_image_with_detection", "read_document",
+    "read_txt", "read_pdf", "read_image", "read_document",
 ]
